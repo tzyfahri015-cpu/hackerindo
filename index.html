@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaweane Fahri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background: url('foto-hacker.png') center/cover no-repeat fixed;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1;
+            overflow-x: hidden;
+        }
+
+        .latar-ngelag {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75); /* Sedikit gelapkan agar tulisan jelas terbaca */
+            z-index: -2;
+            animation: ngelagGoyang 0.15s infinite alternate;
+        }
+
+        @keyframes ngelagGoyang {
+            0% { transform: translate(1px, 0px) skewX(0.5deg); }
+            25% { transform: translate(-1px, 1px) skewX(-0.5deg); }
+            50% { transform: translate(0px, -1px) skewX(0.3deg); }
+            75% { transform: translate(1px, 1px) skewX(-0.3deg); }
+            100% { transform: translate(-1px, 0px) skewX(0deg); }
+        }
+
+        .latar-ngelag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: kedipNgelag 0.8s infinite;
+        }
+
+        @keyframes kedipNgelag {
+            0%, 92%, 100% { opacity: 1; }
+            94% { opacity: 0.7; }
+            96% { opacity: 0.9; }
+            98% { opacity: 0.6; }
+        }
+
+        .scan-garis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0, 255, 136, 0.03) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        .hacker-code {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .code-text, .error-text {
+            position: absolute;
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0.25;
+            animation: jatuh linear infinite;
+        }
+
+        .code-text {
+            color: #00ff88;
+            text-shadow: 0 0 8px #00ff88;
+        }
+
+        .error-text {
+            color: #ff2222;
+            text-shadow: 0 0 8px #ff2222, 0 0 15px #ff0000;
+        }
+
+        @keyframes jatuh {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 0.35; }
+            90% { opacity: 0.35; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        .halaman {
+            display: none;
+            text-align: center;
+            width: 100%;
+            max-width: 580px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px 25px;
+            border-radius: 15px;
+            border: 1px solid #ff333370;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 80px;
+        }
+
+        .aktif {
+            display: block;
+        }
+
+        .neon-text {
+            color: #00ff88;
+            text-shadow: 0 0 8px #00ff88, 0 0 15px #00ff88;
+            word-wrap: break-word;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        .prank-besar {
+            color: #ffff00;
+            text-shadow: 0 0 15px #ffff00, 0 0 30px #ffaa00;
+            font-size: 2em;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .teks-ketik {
+            color: #ff3333;
+            text-shadow: 0 0 10px #ff2222, 0 0 20px #ff0000;
+            font-size: 1.25em;
+            line-height: 1.4;
+            font-weight: bold;
+            text-align: left;
+            min-height: 200px;
+            padding: 15px;
+            border: 1px solid #ff333350;
+            border-radius: 10px;
+            white-space: pre-line;
+            position: relative;
+        }
+
+        .teks-ketik::after {
+            content: '█';
+            color: #ff0000;
+            animation: kedipKursor 0.5s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes kedipKursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .wadah-tombol-dalam {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* ✅ TOMBOL MINTA BANTUAN KANAN BAWAH */
+        #btnBantuan {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background-color: #00c851;
+            border: 1px solid #00ff44;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #00ff4480;
+            z-index: 9999;
+            transition: all 0.2s ease;
+            display: none;
+        }
+
+        #btnBantuan.lihat {
+            display: block;
+        }
+
+        #btnBantuan:hover {
+            background-color: #00993c;
+            transform: scale(1.05);
+        }
+
+        /* ✅ TOMBOL ORA APIK: DI BAWAH TENGAH */
+        #btnOraApik {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: none;
+            transition: all 0.15s ease;
+        }
+
+        .neon-btn {
+            background-color: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 0 10px #00ff88;
+            width: auto;
+            min-width: 140px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .neon-btn:hover {
+            background-color: #00ff88;
+            color: #050505;
+        }
+
+        .wadah-input {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        input {
+            background-color: rgba(5, 5, 5, 0.9);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 15px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            width: 85%;
+            max-width: 300px;
+            outline: none;
+            box-shadow: 0 0 12px #00ff88;
+            text-align: center;
+        }
+
+        input::placeholder {
+            color: #00cc66;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        #teksSapaan {
+            font-size: 1.5em !important;
+            line-height: 1.6;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .benar {
+            color: #00ff88;
+            text-shadow: 0 0 15px #00ff88;
+            font-weight: bold;
+        }
+
+        .salah {
+            color: #ff2222;
+            text-shadow: 0 0 15px #ff2222;
+            font-weight: bold;
+        }
+
+        #btnLanjutBoss {
+            display: none;
+            margin: 15px auto 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btnBantuan" onclick="bukaPrankDanKirimWA()">Minta Bantuan</button>
+
+    <div class="latar-ngelag">
+        <div class="scan-garis"></div>
+    </div>
+    <div class="hacker-code" id="hackerLatar"></div>
+
+    <button class="neon-btn" id="btnOraApik">Ora Apik</button>
+
+    <div class="halaman aktif" id="halaman1">
+        <h1 class="neon-text">Sugeng Rawuh</h1>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="buka()">BUKA</button>
+        </div>
+    </div>
+
+    <div class="halaman" id="halaman2">
+        <h1 class="neon-text">koe namane sopo?</h1>
+        <div class="wadah-input">
+            <input type="text" id="inputNama" placeholder="Ketik jenengmu kene..." autocomplete="off">
+        </div>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="kirimNama()">Kirim</button>
+        </div>
+    </div>
+
+    <div class="halaman" id="halaman3">
+        <h1 class="neon-text" id="teksSapaan"></h1>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="lanjut()" id="btnApik">Apik</button>
+        </div>
+    </div>
+
+    <div class="halaman" id="halaman4">
+        <h1 class="neon-text">Fahri kelas piro?</h1>
+        <div class="wadah-input">
+            <input type="number" id="inputKelas" placeholder="Ketik nomor kelas..." autocomplete="off">
+        </div>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="cekKelas()">Cek Jawaban</button>
+        </div>
+        <p id="hasilKelas"></p>
+    </div>
+
+    <div class="halaman" id="halaman5">
+        <h1 class="neon-text">Kelas 9 opo?</h1>
+        <div class="wadah-input">
+            <input type="text" id="inputKelasHuruf" placeholder="Contoh : 9(a,b,c,d,e)" autocomplete="off">
+        </div>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="cekKelasHuruf()">Cek Jawaban</button>
+        </div>
+        <p id="hasilKelasHuruf"></p>
+        <button class="neon-btn" id="btnLanjutBoss" onclick="lanjutKeSuka()">Lanjut Boss</button>
+    </div>
+
+    <div class="halaman" id="halaman6">
+        <h1 class="neon-text">siapa orang yang kamu sukai?</h1>
+        <div class="wadah-input">
+            <input type="text" id="inputSuka" placeholder="Tulis nama disini..." autocomplete="off">
+        </div>
+        <div class="wadah-tombol-dalam">
+            <button class="neon-btn" onclick="kirimSuka()">Kirim</button>
+        </div>
+    </div>
+
+    <div class="halaman" id="halaman7">
+        <div class="teks-ketik" id="areaKetik"></div>
+    </div>
+
+    <div class="halaman" id="halamanPrank">
+        <div class="prank-besar">
+            andaa kena prankk wkwkwkw<br><br>
+            ojo keweden sante ae, fahri ki wong e baikk kok
+        </div>
+    </div>
+
+    <script>
+        const NOMOR_WA_KAMU = "6285859115193";
+        const btnBantuan = document.getElementById('btnBantuan');
+        const btnOraApik = document.getElementById('btnOraApik');
+
+        let dataPengguna = {
+            nama: "",
+            kelasAngka: "",
+            kelasHuruf: "",
+            orangSuka: ""
+        };
+
+        const daftarKode = [
+            '0','1','0101','1011','0x00','var','=>','{}','[]','true','false','null',
+            'fahri.exe','root','sys','run();','if()','// rahasia','bit:1','access:ok'
+        ];
+        const daftarError = [
+            'ERROR','404','FAILED','DENIED','WARNING','CRASH!','BUG!','SYSTEM FAIL',
+            'CONNECTION LOST','TIMEOUT','VIRUS?','NOT FOUND','NO ACCESS','ERR:0x01','ERR:0x01'
+        ];
+        
+        function buatEfekLatar() {
+            const wadah = document.getElementById('hackerLatar');
+            setInterval(() => {
+                for(let i = 0; i < 2; i++) {
+                    const teks = document.createElement('span');
+                    teks.classList.add('code-text');
+                    teks.innerText = daftarKode[Math.floor(Math.random() * daftarKode.length)];
+                    teks.style.left = Math.random() * 100 + '%';
+                    teks.style.animationDuration = (Math.random() * 5 + 2) + 's';
+                    wadah.appendChild(teks);
+                    setTimeout(() => teks.remove(), 7000);
+                }
+                if(Math.random() > 0.4) {
+                    const error = document.createElement('span');
+                    error.classList.add('error-text');
+                    error.innerText = daftarError[Math.floor(Math.random() * daftarError.length)];
+                    error.style.left = Math.random() * 100 + '%';
+                    error.style.animationDuration = (Math.random() * 6 + 3) + 's';
+                    wadah.appendChild(error);
+                    setTimeout(() => error.remove(), 8000);
+                }
+            }, 100);
+        }
+        buatEfekLatar();
+
+        function sembunyikanSemuaTombolKhusus() {
+            btnBantuan.classList.remove('lihat');
+            btnOraApik.style.display = 'none';
+        }
+
+        function pindahTombolAcak() {
+            const lebarTombol = btnOraApik.offsetWidth;
+            const tinggiTombol = btnOraApik.offsetHeight;
+            const lebarLayar = window.innerWidth;
+            const tinggiLayar = window.innerHeight;
+            const posX = Math.random() * (lebarLayar - lebarTombol - 10);
+            const posY = Math.random() * (tinggiLayar - tinggiTombol - 10);
+            btnOraApik.style.left = posX + 'px';
+            btnOraApik.style.top = posY + 'px';
+            btnOraApik.style.bottom = 'auto';
+            btnOraApik.style.transform = 'translate(0, 0)';
+        }
+
+        function buka() {
+            sembunyikanSemuaTombolKhusus();
+            gantiHalaman('halaman1', 'halaman2');
+        }
+
+        function bukaPrankDanKirimWA() {
+            const pesan = `🔔 ADA YANG MAIN! 🎮
+━━━━━━━━━━━━━━
+👤 Nama: ${dataPengguna.nama}
+🏫 Kelas: ${dataPengguna.kelasAngka} ${dataPengguna.kelasHuruf}
+❤️ Orang yang disukai: ${dataPengguna.orangSuka}`;
+
+            window.open(`https://wa.me/${NOMOR_WA_KAMU}?text=${encodeURIComponent(pesan)}`, '_blank');
+            
+            document.querySelectorAll('.halaman').forEach(h => h.classList.remove('aktif'));
+            document.getElementById('halamanPrank').classList.add('aktif');
+        }
+
+        function kirimNama() {
+            const nama = document.getElementById('inputNama').value.trim();
+            if(nama === "") {
+                alert("Isi jenengmu dhisik cak!");
+                return;
+            }
+            dataPengguna.nama = nama;
+            document.getElementById('teksSapaan').innerText = `hehh ${nama}, kepiye kabare? apik rak?`;
+            gantiHalaman('halaman2', 'halaman3');
+            
+            setTimeout(() => {
+                btnOraApik.style.display = 'block';
+                btnOraApik.style.left = '50%';
+                btnOraApik.style.bottom = '25px';
+                btnOraApik.style.top = 'auto';
+                btnOraApik.style.transform = 'translateX(-50%)';
+                btnOraApik.onclick = pindahTombolAcak;
+            }, 500);
+        }
+
+        function lanjut() {
+            sembunyikanSemuaTombolKhusus();
+            gantiHalaman('halaman3', 'halaman4');
+        }
+
+        function gantiHalaman(dari, ke) {
+            document.getElementById(dari).classList.remove('aktif');
+            document.getElementById(ke).classList.add('aktif');
+        }
+
+        function cekKelas() {
+            const kelas = document.getElementById('inputKelas').value.trim();
+            dataPengguna.kelasAngka = kelas;
+            const hasil = document.getElementById('hasilKelas');
+
+            if(kelas === "9") {
+                hasil.innerHTML = `<span class="benar">Benar!</span>`;
+                setTimeout(() => {
+                    hasil.innerText = "";
+                    gantiHalaman('halaman4', 'halaman5');
+                }, 1500);
+            } else {
+                hasil.innerHTML = `<span class="salah">Coba maneh!</span>`;
+            }
+        }
+
+        function cekKelasHuruf() {
+            const huruf = document.getElementById('inputKelasHuruf').value.toLowerCase().trim();
+            dataPengguna.kelasHuruf = huruf;
+            const hasil = document.getElementById('hasilKelasHuruf');
+            const tombolLanjut = document.getElementById('btnLanjutBoss');
+
+            if(huruf === "9e" || huruf === "e") {
+                hasil.innerHTML = `<span class="benar">benerr bangett cukk 🤙🔥</span>`;
+                tombolLanjut.style.display = 'flex';
+            } 
+            else {
+                hasil.innerHTML = `<span class="salah">salah su goblok 😒</span>`;
+                tombolLanjut.style.display = 'none';
+            }
+        }
+
+        function lanjutKeSuka() {
+            sembunyikanSemuaTombolKhusus();
+            gantiHalaman('halaman5', 'halaman6');
+        }
+
+        function kirimSuka() {
+            const suka = document.getElementById('inputSuka').value.trim();
+            if(suka === "") {
+                alert("Isi dulu dong siapa yang kamu sukai!");
+                return;
+            }
+            dataPengguna.orangSuka = suka;
+
+            gantiHalaman('halaman6', 'halaman7');
+            btnBantuan.classList.add('lihat');
+            setTimeout(mulaiAnimasiKetik, 300);
+        }
+
+        function mulaiAnimasiKetik() {
+            const teksPesan = `selamat anda telah menjawab pertanyaan ini, dan tunggu hingga 3 menit semua data anda telah di hack / di bajak oleh pemilik website ini, terimakasih telah memasukan data anda, bersiaplah untuk ke reset semua data`;
+
+            const wadah = document.getElementById('areaKetik');
+            wadah.textContent = "";
+            let i = 0;
+            const kecepatan = 25;
+
+            function ketikHuruf() {
+                if (i < teksPesan.length) {
+                    wadah.textContent += teksPesan.charAt(i);
+                    i++;
+                    setTimeout(ketikHuruf, kecepatan);
+                }
+            }
+            ketikHuruf();
+        }
+    </script>
+</body>
+          </html>
+
